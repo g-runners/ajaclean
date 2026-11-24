@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/stylecust.css">
 </head>
-<body>
+<body hidden data-auth-role="pelanggan">
 
 <header class="topbar">
     <a class="brand" href="cust.html">
@@ -34,7 +34,7 @@
                 <a class="menu-link" href="riwayat.html"><span class="menu-icon"></span>Riwayat Pesanan</a>
                 <a class="menu-link" href="promo.html"><span class="menu-icon"></span>Promo & Membership</a>
                 <a class="menu-link" href="profil.html"><span class="menu-icon"></span>Profil Saya</a>
-                <a class="menu-link" href="index.html"><span class="menu-icon"></span>keluar</a>
+                <button class="menu-link" type="button" data-logout style="width:100%;border:0;background:transparent;text-align:left;cursor:pointer">Keluar</button>
             </nav>
         </div>
     </div>
@@ -87,5 +87,9 @@
     <div class="footer">© 2026 AjaClean · Shoe Care Made Simple</div>
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/auth-guard.js"></script>
 </body>
 </html>

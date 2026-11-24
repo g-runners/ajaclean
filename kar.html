@@ -112,12 +112,12 @@
     </style>
 </head>
 
-<body>
+<body hidden data-auth-role="pekerja">
 
     <!-- HEADER -->
     <header class="topbar">
 
-        <a class="brand" href="karyawan.html">
+        <a class="brand" href="kar.html">
             <span class="brand-name">aja<span>clean</span></span>
         </a>
 
@@ -146,29 +146,11 @@
                         MENU KARYAWAN
                     </div>
 
-                    <a class="menu-link active" href="karyawan.html">
+                    <a class="menu-link active" href="kar.html">
                         Dashboard
                     </a>
 
-                    <a class="menu-link" href="penjemputan.html">
-                        Tugas Penjemputan
-                    </a>
-
-                    <a class="menu-link" href="proses.html">
-                        Proses Pencucian
-                    </a>
-
-                    <a class="menu-link" href="qc.html">
-                        Pemeriksaan QC
-                    </a>
-
-                    <a class="menu-link" href="pengembalian.html">
-                        Pengembalian Pesanan
-                    </a>
-
-                    <a class="menu-link" href="index.html">
-                        Keluar
-                    </a>
+                    <button class="menu-link" type="button" data-logout style="width:100%;border:0;background:transparent;text-align:left;cursor:pointer">Keluar</button>
 
                 </nav>
 
@@ -247,5 +229,9 @@
 
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth-guard.js"></script>
 </body>
 </html>

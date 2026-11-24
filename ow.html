@@ -115,15 +115,15 @@
     </style>
 </head>
 
-<body>
+<body hidden data-auth-role="pemilik">
 
     <header class="topbar">
-        <a class="brand" href="owner.html">
+        <a class="brand" href="ow.html">
             <span class="brand-name">aja<span>clean</span></span>
         </a>
 
         <div class="top-actions">
-            <div class="account-name">Owner</div>
+            <div class="account-name">Pemilik</div>
             <div class="avatar">O</div>
 
             <div class="menu-wrap">
@@ -136,14 +136,9 @@
                 </label>
 
                 <nav class="menu-dropdown">
-                    <div class="menu-heading">MENU OWNER</div>
-                    <a class="menu-link active" href="owner.html">Dashboard</a>
-                    <a class="menu-link" href="monitoring.html">Monitoring Pesanan</a>
-                    <a class="menu-link" href="laporan-keuangan.html">Laporan Keuangan</a>
-                    <a class="menu-link" href="operasional.html">Monitoring Operasional</a>
-                    <a class="menu-link" href="data-pelanggan.html">Data Pelanggan</a>
-                    <a class="menu-link" href="promo-membership.html">Promo & Membership</a>
-                    <a class="menu-link" href="index.html">Keluar</a>
+                    <div class="menu-heading">MENU PEMILIK</div>
+                    <a class="menu-link active" href="ow.html">Dashboard</a>
+                    <button class="menu-link" type="button" data-logout style="width:100%;border:0;background:transparent;text-align:left;cursor:pointer">Keluar</button>
                 </nav>
             </div>
         </div>
@@ -152,7 +147,7 @@
     <main class="dashboard-container">
 
         <section class="dashboard-heading">
-            <h1>Dashboard Owner</h1>
+            <h1>Dashboard Pemilik</h1>
             <p>Ringkasan pemantauan bisnis dan operasional AjaClean.</p>
         </section>
 
@@ -187,46 +182,50 @@
 
             <div class="feature-grid">
 
-                <a href="monitoring.html" class="feature-card">
+                <article class="feature-card">
                     <div class="feature-icon">📊</div>
                     <h3>Monitoring Pesanan</h3>
                     <p>Memantau jumlah dan perkembangan seluruh pesanan.</p>
-                </a>
+                </article>
 
-                <a href="laporan-keuangan.html" class="feature-card">
+                <article class="feature-card">
                     <div class="feature-icon">💰</div>
                     <h3>Laporan Keuangan</h3>
                     <p>Melihat ringkasan pemasukan dan transaksi layanan.</p>
-                </a>
+                </article>
 
-                <a href="operasional.html" class="feature-card">
+                <article class="feature-card">
                     <div class="feature-icon">⚙️</div>
                     <h3>Monitoring Operasional</h3>
                     <p>Memantau proses layanan dan aktivitas pekerja.</p>
-                </a>
+                </article>
 
-                <a href="data-pelanggan.html" class="feature-card">
+                <article class="feature-card">
                     <div class="feature-icon">👥</div>
                     <h3>Data Pelanggan</h3>
                     <p>Memantau informasi dan perkembangan pelanggan.</p>
-                </a>
+                </article>
 
-                <a href="promo-membership.html" class="feature-card">
+                <article class="feature-card">
                     <div class="feature-icon">🎁</div>
                     <h3>Promo & Membership</h3>
                     <p>Memantau program promosi dan keanggotaan pelanggan.</p>
-                </a>
+                </article>
 
-                <a href="laporan-pesanan.html" class="feature-card">
+                <article class="feature-card">
                     <div class="feature-icon">📄</div>
                     <h3>Laporan Pesanan</h3>
                     <p>Melihat rekapitulasi pesanan berdasarkan periode.</p>
-                </a>
+                </article>
 
             </div>
         </section>
 
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth-guard.js"></script>
 </body>
 </html>

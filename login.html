@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk atau Daftar - AjaClean</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            color: #23332a;
+            background: #f3f6f2;
+            font-family: Arial, sans-serif;
+        }
+        .auth-card {
+            width: min(100%, 440px);
+            padding: 32px;
+            background: #fff;
+            border: 1px solid #e1e9e1;
+            border-radius: 16px;
+            box-shadow: 0 16px 45px #203b2b14;
+        }
+        h1 { margin: 0 0 8px; color: #315d3d; }
+        .intro, .auth-message { line-height: 1.5; }
+        .mode-switch { display: flex; gap: 8px; margin: 24px 0; }
+        button, input { font: inherit; }
+        .mode-switch button, .submit-button {
+            padding: 11px 16px;
+            border: 1px solid #477b53;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .mode-switch button { flex: 1; color: #315d3d; background: #fff; }
+        .mode-switch button[aria-pressed="true"], .submit-button {
+            color: #fff;
+            background: #477b53;
+        }
+        .field { display: block; margin: 16px 0; font-weight: 600; }
+        .field input {
+            display: block;
+            width: 100%;
+            margin-top: 7px;
+            padding: 11px;
+            border: 1px solid #bdc9bd;
+            border-radius: 7px;
+        }
+        .submit-button { width: 100%; margin-top: 8px; }
+        .submit-button:disabled { cursor: wait; opacity: .7; }
+        .auth-message { min-height: 24px; color: #8a1f11; }
+        .auth-message:empty { min-height: 0; }
+    </style>
+</head>
+<body>
+    <main class="auth-card">
+        <h1>AjaClean</h1>
+        <p class="intro">Masuk ke akun atau daftar sebagai pelanggan.</p>
+
+        <div class="mode-switch" aria-label="Pilih mode akun">
+            <button type="button" id="loginMode" aria-pressed="true">Masuk</button>
+            <button type="button" id="signupMode" aria-pressed="false">Daftar pelanggan</button>
+        </div>
+
+        <p id="authMessage" class="auth-message" role="status" aria-live="polite"></p>
+
+        <form id="loginForm">
+            <label class="field" id="nameField" hidden>
+                Nama lengkap
+                <input id="fullName" name="nama_lengkap" autocomplete="name" maxlength="120">
+            </label>
+            <label class="field" id="phoneField" hidden>
+                Nomor handphone
+                <input id="phone" name="nomor_handphone" type="tel" autocomplete="tel">
+            </label>
+            <label class="field">
+                Email
+                <input id="email" name="email" type="email" autocomplete="email" required>
+            </label>
+            <label class="field">
+                Password
+                <input id="password" name="password" type="password" autocomplete="current-password" minlength="6" required>
+            </label>
+            <button class="submit-button" id="submitButton" type="submit">Masuk</button>
+        </form>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth-guard.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>

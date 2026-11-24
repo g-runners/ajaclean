@@ -119,16 +119,16 @@
     </style>
 </head>
 
-<body>
+<body hidden data-auth-role="pemilik">
 
     <header class="topbar">
-        <a class="brand" href="admin.html">
+        <a class="brand" href="ad.html">
             <span class="brand-name">aja<span>clean</span></span>
         </a>
 
         <div class="top-actions">
-            <div class="account-name">Admin</div>
-            <div class="avatar">A</div>
+            <div class="account-name">Pemilik</div>
+            <div class="avatar">P</div>
 
             <div class="menu-wrap">
                 <input class="menu-check" type="checkbox" id="menu-toggle">
@@ -140,13 +140,9 @@
                 </label>
 
                 <nav class="menu-dropdown">
-                    <div class="menu-heading">MENU ADMIN</div>
-                    <a class="menu-link active" href="admin.html">Dashboard</a>
-                    <a class="menu-link" href="pesanan-admin.html">Kelola Pesanan</a>
-                    <a class="menu-link" href="pelanggan-admin.html">Data Pelanggan</a>
-                    <a class="menu-link" href="status-pesanan.html">Status Pesanan</a>
-                    <a class="menu-link" href="invoice.html">Invoice</a>
-                    <a class="menu-link" href="index.html">Keluar</a>
+                    <div class="menu-heading">MENU PEMILIK</div>
+                    <a class="menu-link active" href="ad.html">Dashboard</a>
+                    <button class="menu-link" type="button" data-logout style="width:100%;border:0;background:transparent;text-align:left;cursor:pointer">Keluar</button>
                 </nav>
             </div>
         </div>
@@ -155,7 +151,7 @@
     <main class="dashboard-container">
 
         <section class="dashboard-heading">
-            <h1>Dashboard Admin</h1>
+            <h1>Dashboard Pemilik</h1>
             <p>Selamat datang di sistem pengelolaan layanan AjaClean.</p>
         </section>
 
@@ -190,46 +186,50 @@
 
             <div class="feature-grid">
 
-                <a href="pesanan-admin.html" class="feature-card">
+                <article class="feature-card">
                     <div class="feature-icon">📋</div>
                     <h3>Kelola Pesanan</h3>
                     <p>Mencatat dan mengelola pesanan layanan pelanggan.</p>
-                </a>
+                </article>
 
-                <a href="pelanggan-admin.html" class="feature-card">
+                <article class="feature-card">
                     <div class="feature-icon">👥</div>
                     <h3>Data Pelanggan</h3>
                     <p>Melihat dan mengelola informasi pelanggan.</p>
-                </a>
+                </article>
 
-                <a href="status-pesanan.html" class="feature-card">
+                <article class="feature-card">
                     <div class="feature-icon">🔄</div>
                     <h3>Status Pesanan</h3>
                     <p>Memperbarui perkembangan pengerjaan pesanan.</p>
-                </a>
+                </article>
 
-                <a href="invoice.html" class="feature-card">
+                <article class="feature-card">
                     <div class="feature-icon">🧾</div>
                     <h3>Invoice</h3>
                     <p>Mengelola tagihan dan informasi pembayaran pelanggan.</p>
-                </a>
+                </article>
 
-                <a href="riwayat-admin.html" class="feature-card">
+                <article class="feature-card">
                     <div class="feature-icon">📚</div>
                     <h3>Riwayat Pesanan</h3>
                     <p>Melihat catatan pesanan yang pernah masuk.</p>
-                </a>
+                </article>
 
-                <a href="penugasan.html" class="feature-card">
+                <article class="feature-card">
                     <div class="feature-icon">🧑‍🔧</div>
                     <h3>Penugasan Pekerja</h3>
                     <p>Melihat dan mengatur penugasan pengerjaan pesanan.</p>
-                </a>
+                </article>
 
             </div>
         </section>
 
     </main>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/config.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/auth-guard.js"></script>
 </body>
 </html>
