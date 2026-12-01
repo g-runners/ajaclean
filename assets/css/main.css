@@ -162,6 +162,7 @@ textarea {
 
 html {
 	box-sizing: border-box;
+	font-size: var(--ajaclean-reference-root-size);
 }
 
 *,
@@ -2124,7 +2125,7 @@ input[type="radio"]+label:before {
 	border: solid 2px #fff;
 	/* margin-bottom: 2em; */
 	padding: 1.5em;
-	padding-bottom: 3rem;
+	padding-bottom: 48px;
 }
 
 .box> :last-child,
@@ -3671,6 +3672,7 @@ body.is-menu-visible #menu {
 	-webkit-transition: opacity 0.2s ease;
 	-ms-transition: opacity 0.2s ease;
 	transition: opacity 0.2s ease;
+	font-size: var(--ajaclean-brand-font-size);
 	height: inherit;
 	left: 1.25em;
 	line-height: inherit;
@@ -3688,7 +3690,7 @@ body.is-menu-visible #menu {
 @media screen and (max-width: 736px) {
 
 	#header h1 a {
-		font-size: 0.8em;
+		font-size: var(--ajaclean-brand-font-size);
 	}
 
 }

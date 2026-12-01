@@ -3,6 +3,7 @@
 :root {
 	--ajaclean-font-body: "DM Sans", sans-serif;
 	--ajaclean-font-display: "Manrope", sans-serif;
+	--ajaclean-brand-font-size: 1.6429rem;
 	--ajaclean-accent: #cc4838;
 	--ajaclean-accent-hover: #db5b4d;
 	--ajaclean-accent-active: #a93428;
@@ -18,4 +19,23 @@
 	--ajaclean-control-radius: 8px;
 	--ajaclean-control-border: #dce3dc;
 	--ajaclean-focus-ring: #cc483866;
+	--ajaclean-reference-root-size: 15pt;
+}
+
+@media screen and (max-width: 1680px) {
+	:root {
+		--ajaclean-reference-root-size: 13pt;
+	}
+}
+
+@media screen and (max-width: 1280px) {
+	:root {
+		--ajaclean-reference-root-size: 12pt;
+	}
+}
+
+@media screen and (max-width: 736px) {
+	:root {
+		--ajaclean-reference-root-size: 11pt;
+	}
 }

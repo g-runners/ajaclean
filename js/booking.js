@@ -83,7 +83,7 @@
       ));
 
       var link = createTextElement("a", "button primary", "Pilih layanan");
-      link.href = "booking.html?layanan=" + encodeURIComponent(service.id) + "#form-order";
+      link.href = "cust.html?layanan=" + encodeURIComponent(service.id) + "#form-order";
       card.appendChild(link);
       catalog.appendChild(column || card);
     });

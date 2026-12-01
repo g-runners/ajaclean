@@ -29,7 +29,7 @@
 
             <nav class="menu-dropdown">
                 <div class="menu-heading">MENU PELANGGAN</div>
-                <a class="menu-link" href="booking.html"><span class="menu-icon"></span>Pesan Layanan</a>
+                <a class="menu-link active" href="cust.html#booking"><span class="menu-icon"></span>Pesan Layanan</a>
                 <a class="menu-link" href="lacak.html"><span class="menu-icon"></span>Lacak Pesanan</a>
                 <a class="menu-link" href="riwayat.html"><span class="menu-icon"></span>Riwayat Pesanan</a>
                 <a class="menu-link" href="promo.html"><span class="menu-icon"></span>Promo & Membership</a>
@@ -79,17 +79,73 @@
                 <span>Membership</span>
                 <span class="stat-icon purple">✧</span>
             </div>
-            <div class="stat-value" style="font-size:23px">Regular</div>
+            <div class="stat-value" style="font-size:1.6429rem">Regular</div>
             <div class="stat-note">Status keanggotaan kamu</div>
         </article>
     </div>
 
+    <section class="section-head" id="booking">
+        <div class="eyebrow">LAYANAN AJACLEAN</div>
+        <h1>Pesan Layanan</h1>
+        <p class="subtitle">Pilih layanan, lihat biaya dan estimasi pengerjaan, lalu isi detail pesanan.</p>
+        <p class="subtitle">Cara memesan: pilih layanan, masukkan merek dan jumlah sepatu, tentukan metode penyerahan, lalu periksa perkiraan biaya sebelum membuat pesanan.</p>
+    </section>
+
+    <div class="service-list" id="serviceCatalog" data-service-catalog="booking" aria-live="polite">
+        <p class="service-catalog-message">Memuat layanan...</p>
+    </div>
+
+    <section class="panel booking-panel" id="form-order">
+        <h2>Detail Pemesanan</h2>
+        <p class="muted">Biaya akhir dihitung kembali oleh sistem berdasarkan layanan dan jumlah sepatu.</p>
+        <form id="bookingForm">
+            <label class="booking-field" for="serviceId">Layanan
+                <select id="serviceId" name="layanan_id" required disabled>
+                    <option value="">Memuat layanan...</option>
+                </select>
+            </label>
+            <div class="booking-fields">
+                <label class="booking-field" for="shoeBrand">Merek sepatu
+                    <input id="shoeBrand" name="merek_sepatu" type="text" maxlength="120" autocomplete="off" required>
+                </label>
+                <label class="booking-field" for="shoeCount">Jumlah sepatu
+                    <input id="shoeCount" name="jumlah_sepatu" type="number" min="1" step="1" value="1" required>
+                </label>
+            </div>
+            <label class="booking-field" for="deliveryMethod">Metode penyerahan
+                <select id="deliveryMethod" name="metode" required>
+                    <option value="antar_sendiri">Antar sendiri ke AjaClean</option>
+                    <option value="penjemputan">Minta penjemputan</option>
+                </select>
+            </label>
+            <label class="booking-field" id="pickupAddressField" for="pickupAddress" hidden>Alamat penjemputan
+                <textarea id="pickupAddress" name="alamat_penjemputan" rows="3" maxlength="500"></textarea>
+            </label>
+            <div class="booking-summary" aria-live="polite">
+                <p>Estimasi dasar layanan: <strong id="serviceEstimate">Pilih layanan</strong></p>
+                <p>Perkiraan biaya: <strong id="orderTotal">-</strong></p>
+                <p class="muted">Estimasi waktu adalah waktu dasar layanan dan belum memperhitungkan antrean.</p>
+            </div>
+            <button class="booking-submit" id="submitBooking" type="submit" disabled>Pesan Sekarang</button>
+            <p id="bookingMessage" class="booking-message" role="status" aria-live="polite"></p>
+        </form>
+    </section>
+
     <div class="footer">© 2026 AjaClean · Shoe Care Made Simple</div>
 </main>
 
+<dialog class="booking-success-dialog" id="bookingSuccessDialog" aria-labelledby="bookingSuccessTitle" aria-describedby="bookingSuccessMessage">
+    <div class="booking-success-content">
+        <div class="booking-success-icon" aria-hidden="true">✓</div>
+        <h2 id="bookingSuccessTitle">Pesanan Berhasil!</h2>
+        <p id="bookingSuccessMessage"></p>
+        <button class="booking-modal-close" id="closeBookingSuccess" type="button">Tutup</button>
+    </div>
+</dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/config.js"></script>
 <script src="js/supabase.js"></script>
 <script src="js/auth-guard.js"></script>
+<script src="js/booking.js"></script>
 </body>
 </html>

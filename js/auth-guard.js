@@ -8,7 +8,6 @@
   };
   var pageRoles = {
     "cust.html": "pelanggan",
-    "booking.html": "pelanggan",
     "lacak.html": "pelanggan",
     "riwayat.html": "pelanggan",
     "profil.html": "pelanggan",
@@ -33,15 +32,23 @@
   function loginUrl(message, next) {
     var url = new URL("login.html", window.location.href);
     if (message) url.searchParams.set("pesan", message);
-    var destination = bookingDestination(next);
+    var destination = orderDestination(next);
     if (destination) url.searchParams.set("next", destination);
     return url.toString();
   }
 
-  function bookingDestination(next) {
-    if (next === "booking.html") return next;
+  function orderDestination(next) {
+    if (next === "cust.html#booking" || next === "cust.html#form-order") return next;
+    if (next === "booking.html") return "cust.html#booking";
+
+    var legacyService = typeof next === "string" &&
+      /^booking\.html\?layanan=([0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12})(?:#form-order)?$/i.exec(next);
+    if (legacyService) {
+      return "cust.html?layanan=" + legacyService[1] + "#form-order";
+    }
+
     return typeof next === "string" &&
-      /^booking\.html\?layanan=[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(next)
+      /^cust\.html\?layanan=[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}#form-order$/i.test(next)
       ? next
       : "";
   }
@@ -118,9 +125,9 @@
       showNotice(result.message);
       return;
     }
-    var bookingPage = bookingDestination(next);
-    var destination = bookingPage && result.profile.peran === "pelanggan"
-      ? bookingPage
+    var orderPage = orderDestination(next);
+    var destination = orderPage && result.profile.peran === "pelanggan"
+      ? orderPage
       : result.home;
     window.location.replace(destination);
   }
@@ -133,9 +140,14 @@
     }
     if (!result.data.session) {
       var next = "";
-      if (window.location.pathname.split("/").pop() === "booking.html") {
+      if (window.location.pathname.split("/").pop() === "cust.html" &&
+          (window.location.hash === "#booking" || window.location.hash === "#form-order")) {
         var serviceId = new URLSearchParams(window.location.search).get("layanan");
-        next = serviceId ? "booking.html?layanan=" + serviceId : "booking.html";
+        next = window.location.hash === "#booking"
+          ? "cust.html#booking"
+          : serviceId
+            ? "cust.html?layanan=" + serviceId + "#form-order"
+            : "cust.html#form-order";
       }
       window.location.replace(loginUrl("", next));
       return;
