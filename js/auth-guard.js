@@ -30,10 +30,20 @@
     notice.textContent = message;
   }
 
-  function loginUrl(message) {
+  function loginUrl(message, next) {
     var url = new URL("login.html", window.location.href);
     if (message) url.searchParams.set("pesan", message);
+    var destination = bookingDestination(next);
+    if (destination) url.searchParams.set("next", destination);
     return url.toString();
+  }
+
+  function bookingDestination(next) {
+    if (next === "booking.html") return next;
+    return typeof next === "string" &&
+      /^booking\.html\?layanan=[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(next)
+      ? next
+      : "";
   }
 
   async function signOutAndRedirect(message) {
@@ -47,7 +57,7 @@
   async function getProfile(userId) {
     var result = await window.db
       .from("profiles")
-      .select("peran, aktif")
+      .select("nama_lengkap, nomor_handphone, alamat, peran, aktif")
       .eq("id", userId)
       .maybeSingle();
 
@@ -67,7 +77,36 @@
     return { profile: result.data, home: roleHomes[result.data.peran] };
   }
 
-  async function redirectForUser(userId) {
+  function applyProfile(profile, email) {
+    var name = typeof profile.nama_lengkap === "string" ? profile.nama_lengkap.trim() : "";
+    var displayName = name || "Nama belum tersedia";
+    var initial = name ? name.charAt(0).toLocaleUpperCase("id-ID") : "?";
+    var phone = typeof profile.nomor_handphone === "string" ? profile.nomor_handphone.trim() : "";
+    var address = typeof profile.alamat === "string" ? profile.alamat.trim() : "";
+
+    document.querySelectorAll(".account-name, [data-profile-name]").forEach(function (element) {
+      element.textContent = displayName;
+    });
+    document.querySelectorAll(".avatar, [data-profile-initial]").forEach(function (element) {
+      element.textContent = initial;
+    });
+
+    var emailElement = document.querySelector("[data-profile-email]");
+    if (emailElement) emailElement.textContent = email || "Belum diisi";
+
+    var phoneElement = document.querySelector("[data-profile-phone]");
+    if (phoneElement) phoneElement.textContent = phone || "Belum diisi";
+
+    var addressElement = document.querySelector("[data-profile-address]");
+    if (addressElement) addressElement.textContent = address || "Belum diisi";
+
+    var greeting = document.querySelector("[data-profile-greeting]");
+    if (greeting) {
+      greeting.textContent = "Selamat datang, " + displayName + ". Berikut ringkasan pekerjaan operasional AjaClean.";
+    }
+  }
+
+  async function redirectForUser(userId, next) {
     var result = await getProfile(userId);
     if (!result.home) {
       if (result.logout) {
@@ -79,7 +118,11 @@
       showNotice(result.message);
       return;
     }
-    window.location.replace(result.home);
+    var bookingPage = bookingDestination(next);
+    var destination = bookingPage && result.profile.peran === "pelanggan"
+      ? bookingPage
+      : result.home;
+    window.location.replace(destination);
   }
 
   async function requireRole(requiredRole) {
@@ -89,7 +132,12 @@
       return;
     }
     if (!result.data.session) {
-      window.location.replace(loginUrl());
+      var next = "";
+      if (window.location.pathname.split("/").pop() === "booking.html") {
+        var serviceId = new URLSearchParams(window.location.search).get("layanan");
+        next = serviceId ? "booking.html?layanan=" + serviceId : "booking.html";
+      }
+      window.location.replace(loginUrl("", next));
       return;
     }
 
@@ -106,6 +154,7 @@
       window.location.replace(profile.home);
       return;
     }
+    applyProfile(profile.profile, result.data.session.user.email);
     document.body.hidden = false;
   }
 
