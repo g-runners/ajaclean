@@ -224,13 +224,22 @@ h1 {
     margin-bottom: 1rem;
 }
 
+
 .stat-card {
-    background: #fff;
+    background: #ffffff;
     border: 1px solid var(--line);
     border-radius: 14px;
     padding: 20px;
     min-height: 142px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10); 
+    transition: all .3s ease;
 }
+
+.stat-card:hover {
+    transform: translateY(-4px); 
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
 
 .stat-top {
     display: flex;
